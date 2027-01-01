@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathJax Diagram Editor</title>
+<style>
+*{box-sizing:border-box}
+body{font:15px sans-serif}
+.layout{display:grid;gap:12px;grid-template-columns:minmax(380px,34%) 1fr}
+.previews,.outputs{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+section,article{min-width:0}
+.bar,article>h2{display:flex;align-items:center;justify-content:space-between;margin:6px 0}
+h2{font-size:16px;margin:0}
+canvas,iframe{display:block;width:100%;height:clamp(225px,30vh,360px)}
+#drawing{position:relative}
+#labels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#labels>span{position:absolute;white-space:nowrap;font-family:serif}
+textarea{width:100%;font:14px/1.4 monospace;padding:8px}
+textarea:read-only{--readonly:#e2e2e2;background-color:var(--readonly)}
+#input{height:350px;line-height:20px;tab-size:2}
+#insert{margin-top:8px}
+.error{color:firebrick}
+#output{white-space:pre;height:180px}
+@media(min-width:951px){
+  main{height:calc(100dvh - 16px);display:grid;grid-template-rows:minmax(0,2fr) minmax(0,1fr)}
+  .previews{grid-template-rows:repeat(2,minmax(0,1fr))}
+  section,article{display:flex;flex-direction:column;overflow:auto}
+  textarea,#drawing,iframe{flex:1 0 0;min-height:80px}
+  #controls{flex:0 0 120px;overflow:auto}
+  canvas{height:100%;position:absolute}
+  .bar,article>h2{min-height:24px}
+}
+@media(max-width:950px){.layout{grid-template-columns:1fr}}
+@media(max-width:600px){.previews,.outputs{grid-template-columns:1fr}}
+</style>
+<main>
+<div class="layout">
+<section>
+<div class="bar"><h2>Commands</h2><button id="example">Load example</button></div>
+<textarea id="input" autofocus aria-label="Commands" spellcheck="false" wrap="off">frame from=-1,-1 to=6,4 baseline=1.5
+
+line from=0,0 to=2,3 thickness=.1
+line from=2,3 to=5,1
+line from=5,1 to=5,0
+line from=5,0 to=0,0
+
+circle at=0,0
+diamond at=2,3
+rect at=5,1
+circle at=5,0
+
+text at=2,3 fontsize=small tex=\text{Pivot}
+text at=5,1 tex=B
+text at=0,0 vertical=below tex=A^2
+</textarea>
+<div id="controls">
+<div id="insert">Insert: </div>
+<div id="status" role="status"></div>
+<div id="defaults"></div>
+<div id="options"></div>
+</div>
+</section>
+<div class="previews">
+<article>
+<div class="bar"><h2>Canvas</h2>
+<label><input id="showFrame" type="checkbox" checked>Frame</label>
+<label><input id="showGrid" type="checkbox" checked>Grid &amp; axes</label>
+</div>
+<div id="drawing"><canvas aria-label="Expected drawing"></canvas><div id="labels"></div></div>
+</article>
+<article><h2>SVG</h2><iframe title="SVG"></iframe></article>
+<article><h2>HTML-CSS</h2><iframe title="HTML-CSS"></iframe></article>
+<article><h2>PreviewHTML</h2><iframe title="PreviewHTML"></iframe></article>
+</div>
+</div>
+<div class="outputs">
+<section>
+<div class="bar"><h2>TeX preamble</h2></div>
+<textarea id="preamble" aria-label="TeX preamble" rows="5" readonly spellcheck="false"></textarea>
+</section>
+<section>
+<div class="bar"><h2>Diagram TeX (without preamble)</h2><button id="mode">Edit TeX</button></div>
+<div id="texError" class="error" role="alert"></div>
+<textarea id="output" aria-label="Diagram TeX" readonly spellcheck="false"></textarea></section>
+</div>
+</main>
+<script src="./diagram.js"></script>
+<script src="./studio.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS_HTML"></script>
+</html>
